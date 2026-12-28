@@ -250,7 +250,7 @@ huggingface-cli download SereneC/AHA-WAM-Pretrained \
   --local-dir checkpoints/AHA-WAM-Pretrained
 ```
 
-Both checkpoints were pretrained for **45k steps** on a selected subset of
+Both checkpoints were pretrained for **27.5k steps** on a selected subset of
 RoboCOIN to make downstream real-robot fine-tuning and deployment easier. Use
 them as weight initialization with `init_checkpoint`:
 
