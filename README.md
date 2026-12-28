@@ -527,7 +527,7 @@ RoboTwin training.
 | --- | :---: | ---: | ---: | ---: |
 | π0 | ✓ | 65.92 | 58.40 | 62.16 |
 | π0.5 | ✓ | 82.74 | 76.76 | 79.75 |
-| ABot-M0 | ✓ | 81.20 | 80.40 | 80.80 |
+| ABot-M0 | ✓ | 86.06 | 85.08 | 85.57 |
 | Motus from Wan2.2 | ✗ | 77.56 | 77.00 | 77.28 |
 | Motus | ✓ | 88.66 | 87.02 | 87.84 |
 | LingBot-VA | ✓ | 92.90 | 91.50 | 92.20 |
@@ -537,18 +537,24 @@ RoboTwin training.
 
 ### Closed-Loop Inference Latency
 
-Latency and frequency are reported for closed-loop action generation. Speedup is
-relative to Fast-WAM. Benefiting from the asynchronous planner-executor schedule
+Latency is measured per action-chunk update on NVIDIA RTX 5090D GPUs, and
+frequency counts action-chunk updates per second. Fast-WAM uses the same
+optimization stack as AHA-WAM, and Motus runs its official inference code.
+Speedup is relative to Fast-WAM, and `k` is the number of action chunks served
+by one planner refresh. In the two-GPU rows, the planner refreshes on a second
+GPU. Benefiting from the asynchronous planner-executor schedule
 and low-level inference optimizations, AHA-WAM amortizes expensive Video-DiT
 planner computation while keeping the Action-DiT executor on the closed-loop
 control path.
 
-| Method | Latency (ms) | Frequency (Hz) | Speedup |
-| --- | ---: | ---: | ---: |
-| Motus | 1866.10 | 0.54 | 0.10x |
-| Fast-WAM | 190.00 | 5.26 | 1.00x |
-| **AHA-WAM** | **41.37** | **24.17** | **4.59x** |
-| **AHA-WAM-Flash** | **17.56** | **56.95** | **10.82x** |
+| Method | GPUs | Latency (ms) | Frequency (Hz) | Speedup |
+| --- | :---: | ---: | ---: | ---: |
+| Motus | 1 | 1866.10 | 0.54 | – |
+| Fast-WAM | 1 | 89.14 | 11.22 | 1.00x |
+| AHA-WAM, k=2 | 1 | 67.82 | 14.74 | 1.31x |
+| AHA-WAM, k=4 | 1 | 55.72 | 17.95 | 1.60x |
+| **AHA-WAM** | 2 | **41.37** | **24.17** | **2.15x** |
+| **AHA-WAM-Flash** (2 steps) | 2 | **17.56** | **56.95** | – |
 
 The paper also reports **78.3%** average success across four real-world
 manipulation tasks.
