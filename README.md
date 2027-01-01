@@ -435,6 +435,17 @@ python experiments/robotwin/run_robotwin_manager.py \
 
 Use `MULTIRUN.num_gpus=<N>` to adjust the number of GPUs used by the manager.
 
+### Checking a full RoboTwin run
+
+[![AHA-WAM, 92.8% average success on RoboTwin 2.0](https://img.shields.io/badge/AHA--WAM%20%C2%B7%20RoboTwin%202.0-92.8%25-116B61)](https://physicalysis.com/rankings/manipulation/twin-loop?maker=sjtu#chart "View the results on Physicalysis")
+
+The [manager](experiments/robotwin/run_robotwin_manager.py) runs `demo_clean` and `demo_randomized` for each task.
+Open `summary.json` and check that all 50 entries in `per_task` have both `clean_success_rate` and `random_success_rate`.
+The manager skips missing values when it calculates each mean.
+
+For the full AHA-WAM checkpoint, the results table below reports **93.4% clean** and **92.2% randomized**.
+Averaging the two gives **92.8%**. AHA-WAM-Flash averages **90.2%**.
+
 <a id="real-robot-deployment"></a>
 
 ## 🦾 Real-Robot Deployment
